@@ -372,7 +372,7 @@ const f=btn.dataset.filter;document.querySelectorAll('[data-section]').forEach(s
 #jr-categories-v1 button[aria-pressed="true"]{background:#c2187a;color:#fff;border-color:#c2187a}
 #jr-categories-v1 button .jr-cat-n{opacity:.85;font-size:13px}
 </style>
-<nav id="jr-categories-v1" aria-label="Catégories"><div class="jr-cat-scroll"></div></nav>
+<nav id="jr-categories-v1" aria-label="Catégories"><div class="jr-cat-scroll"><button type="button" data-jr-cat-btn="tout" aria-pressed="true">Tout <span class="jr-cat-n">(102)</span></button><button type="button" data-jr-cat-btn="minceur" aria-pressed="false">Minceur <span class="jr-cat-n">(31)</span></button><button type="button" data-jr-cat-btn="formes" aria-pressed="false">Formes & Fessier <span class="jr-cat-n">(11)</span></button><button type="button" data-jr-cat-btn="cheveux" aria-pressed="false">Cheveux <span class="jr-cat-n">(7)</span></button><button type="button" data-jr-cat-btn="soins" aria-pressed="false">Soins & Peau <span class="jr-cat-n">(5)</span></button><button type="button" data-jr-cat-btn="huiles" aria-pressed="false">Huiles & Beurres <span class="jr-cat-n">(40)</span></button><button type="button" data-jr-cat-btn="bien-etre" aria-pressed="false">Bien-être <span class="jr-cat-n">(5)</span></button><button type="button" data-jr-cat-btn="ebooks" aria-pressed="false">E-books <span class="jr-cat-n">(0)</span></button><button type="button" data-jr-cat-btn="packs" aria-pressed="false">Packs <span class="jr-cat-n">(3)</span></button></div></nav>
 <script>
 (function(){
 var CATS=[["tout", "Tout"], ["minceur", "Minceur"], ["formes", "Formes & Fessier"], ["cheveux", "Cheveux"], ["soins", "Soins & Peau"], ["huiles", "Huiles & Beurres"], ["bien-etre", "Bien-être"], ["ebooks", "E-books"], ["packs", "Packs"]],RULES=[["packs", "\\b(pack|duo|kit|trio|coffret)\\b", null, false], ["ebooks", "\\b(guide|ebook|e-book)\\b", null, true], ["formes", "(rondeur|fessier|hanches|poitrine|hip up|suppo|curve|ultimate maca|maca cordyceps|formes|miracle active|creme gingembre)", null, false], ["minceur", "(minceur|slim|fat burner|ventre|detox|amaigrissant|tour de taille|flat tummy|eclair 60|patch|cafe vert|^the |^tisane|^infusion|bissap|kinkeliba|^sirop)", null, false], ["cheveux", "(capillaire|pousse|pellicule|chebe|bain d'huile)", null, false], ["huiles", "^(huile|chantilly|beurre)|\\b(chantilly|beurre)\\b", null, false], ["bien-etre", "^essence", null, false], ["soins", "(savon|visage|lait corps|gluta|vergeture|serum perfect|^creme)", null, false]],FALLBACK="bien-etre";
@@ -396,7 +396,8 @@ var counts={tout:cards.length};
 cards.forEach(function(c){var k=c.getAttribute('data-jr-cat');counts[k]=(counts[k]||0)+1;});
 var scroll=nav.querySelector('.jr-cat-scroll');
 CATS.forEach(function(pair){
-  var id=pair[0],label=pair[1],b=document.createElement('button');
+  var id=pair[0],label=pair[1];
+  var b=scroll.querySelector('button[data-jr-cat-btn="'+id+'"]')||document.createElement('button');
   b.type='button';b.setAttribute('aria-pressed',id==='tout'?'true':'false');
   b.innerHTML=label+' <span class="jr-cat-n">('+(counts[id]||0)+')</span>';
   b.addEventListener('click',function(){
@@ -411,7 +412,7 @@ CATS.forEach(function(pair){
     if(first){first.scrollIntoView({behavior:'smooth',block:'start'});
       setTimeout(function(){window.scrollBy(0,-(nav.offsetHeight+12));},350);}
   });
-  scroll.appendChild(b);
+  if(!b.parentNode)scroll.appendChild(b);
 });
 })();
 </script>
